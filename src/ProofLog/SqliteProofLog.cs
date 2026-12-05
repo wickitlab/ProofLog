@@ -25,9 +25,19 @@ public sealed class SqliteProofLog : ProofLogBase, IDisposable
     public SqliteProofLog(string pathOrConnectionString, IProofSigner? signer, Func<DateTimeOffset>? clock = null)
         : base(signer) => _clock = Init(pathOrConnectionString, clock, out _conn);
 
+    /// <summary>A value is only taken as a connection string when it names a SQLite source key.
+    /// A bare path that happens to contain '=' (for example "audit=2026.db") stays a path, so it
+    /// cannot smuggle in connection-string parameters.</summary>
+    private static bool LooksLikeConnectionString(string value) =>
+        value.Contains('=', StringComparison.Ordinal)
+        && (value.Contains("data source", StringComparison.OrdinalIgnoreCase)
+            || value.Contains("datasource", StringComparison.OrdinalIgnoreCase)
+            || value.Contains("filename", StringComparison.OrdinalIgnoreCase));
+
     private static Func<DateTimeOffset>? Init(string pathOrConnectionString, Func<DateTimeOffset>? clock, out SqliteConnection conn)
     {
-        var cs = pathOrConnectionString.Contains('=', StringComparison.Ordinal)
+        ArgumentException.ThrowIfNullOrWhiteSpace(pathOrConnectionString);
+        var cs = LooksLikeConnectionString(pathOrConnectionString)
             ? pathOrConnectionString
             : new SqliteConnectionStringBuilder { DataSource = pathOrConnectionString }.ToString();
         conn = new SqliteConnection(cs);
