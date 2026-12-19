@@ -107,7 +107,7 @@ Built as a .NET 8 library (C#) on SQLite, published to NuGet as [`ProofLog`](htt
 ### Signing
 
 - Optional HMAC-SHA256 signing, which defeats a full-chain rewrite by someone without the key
-- Optional asymmetric ECDSA P-256 signing (`EcdsaProofSigner`): hand an auditor the public key and they can verify without being able to forge
+- Optional asymmetric ECDSA P-256 signing (`EcdsaProofSigner`): hand an auditor the public key and they can verify without being able to forge. A log opened with a public-key-only signer is verify-only (`IProofSigner.CanSign` is `false`) and `Append` throws, rather than quietly recording entries the auditor's key cannot have signed
 - Unsigned logs stay fully supported
 
 ### Evidence export
