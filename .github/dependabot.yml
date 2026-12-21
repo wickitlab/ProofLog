@@ -23,3 +23,10 @@ updates:
         update-types: [patch]
       nuget-updates:
         update-types: [minor, major]
+    ignore:
+      # The library targets net8.0; apps can choose newer.
+      - dependency-name: Microsoft.Extensions.DependencyInjection.Abstractions
+        versions: [">=9.0.0"]
+      # The library targets net8.0; apps can choose newer.
+      - dependency-name: Microsoft.Extensions.Logging.Abstractions
+        versions: [">=9.0.0"]
