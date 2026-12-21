@@ -34,13 +34,13 @@ Built as a .NET 8 library (C#) on SQLite, published to NuGet as [`ProofLog`](htt
 | Library | .NET 8 (C#); depends on Microsoft.Data.Sqlite plus the Microsoft.Extensions dependency-injection and logging abstractions |
 | Store | SQLite (durable) or in-memory |
 | Crypto | SHA-256 hash chain; HMAC-SHA256 or ECDSA P-256 signing (.NET BCL, no extra dependency) |
-| Tests and samples | xUnit (49 tests, including tamper and forgery scenarios); two demo apps on .NET 10 |
+| Tests and samples | xUnit (50 tests, including tamper and forgery scenarios), run on .NET 8 and .NET 10; two demo apps on .NET 10 |
 | Release | GitHub Actions, published to NuGet with Trusted Publishing on each `v*` tag, so no long-lived API key exists for this repository |
 
 ## Prerequisites
 
 - To use the package: a project targeting .NET 8 or later
-- To build from source, run the tests or run the samples: the .NET 10 SDK (the library targets .NET 8; the tests and demos target .NET 10)
+- To build from source, run the tests or run the samples: the .NET 10 SDK (the library targets .NET 8, the tests .NET 8 and .NET 10, the demos .NET 10). Without the .NET 8 runtime, the .NET 8 tests run on a newer one
 
 ## Getting started
 
