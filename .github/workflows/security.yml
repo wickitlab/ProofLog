@@ -8,5 +8,5 @@ permissions:
   contents: read
 jobs:
   scan:
-    uses: wickitlab/SecureCheck/.github/workflows/scan.yml@v1
+    uses: wickitlab/SecureCheck/.github/workflows/scan.yml@v2
     secrets: inherit
